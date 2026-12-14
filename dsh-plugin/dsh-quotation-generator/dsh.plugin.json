@@ -1,0 +1,28 @@
+{
+  "id": "dsh-quotation-generator",
+  "version": "1.1.0",
+  "description": "工业法兰、管件、钢管与特材锻件智能工程报价生成 DSH 原生插件：支持多格式询价单一步出价、缺失规格中英文索要话术、三轨规范 Excel 输出及双源材料价格动态同步。",
+  "contributes": {
+    "tools": [
+      "quotation_create_offer",
+      "quotation_sync_material_prices"
+    ],
+    "mcp": [],
+    "commands": [],
+    "skills": [
+      "quotation-generator"
+    ]
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "报价",
+    "智能报价",
+    "询价单",
+    "材料价格",
+    "法兰",
+    "管件",
+    "钢管"
+  ]
+}

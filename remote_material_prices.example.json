@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-14T09:00:00+08:00",
+  "source": "remote_sync",
+  "currency": "RMB",
+  "exchangeRates": {
+    "USD": 7.15,
+    "EUR": 7.75
+  },
+  "materials": {
+    "304": {
+      "barTaxPrice": 14.1,
+      "forgingAdd": 3.0,
+      "scrapPrice": 8.6,
+      "pipeTaxPrice": 16.36,
+      "density": 7.93
+    },
+    "304L": {
+      "barTaxPrice": 14.4,
+      "forgingAdd": 3.0,
+      "scrapPrice": 8.6,
+      "pipeTaxPrice": 16.7,
+      "density": 7.93
+    },
+    "316": {
+      "barTaxPrice": 28.0,
+      "forgingAdd": 3.4,
+      "scrapPrice": 19.7,
+      "pipeTaxPrice": 31.5,
+      "density": 7.98
+    },
+    "316L": {
+      "barTaxPrice": 28.2,
+      "forgingAdd": 3.0,
+      "scrapPrice": 18.8,
+      "pipeTaxPrice": 32.71,
+      "density": 7.98
+    },
+    "321": {
+      "barTaxPrice": 17.8,
+      "forgingAdd": 3.6,
+      "scrapPrice": 8.8,
+      "pipeTaxPrice": 20.65,
+      "density": 7.93
+    },
+    "347": {
+      "barTaxPrice": 18.5,
+      "forgingAdd": 4.8,
+      "scrapPrice": 9.8,
+      "pipeTaxPrice": 21.46,
+      "density": 7.98
+    },
+    "310S": {
+      "barTaxPrice": 32.5,
+      "forgingAdd": 4.6,
+      "scrapPrice": 20.0,
+      "pipeTaxPrice": 37.7,
+      "density": 7.98
+    },
+    "2205": {
+      "barTaxPrice": 31.0,
+      "forgingAdd": 4.0,
+      "scrapPrice": 19.2,
+      "pipeTaxPrice": 35.96,
+      "density": 7.8
+    },
+    "2507": {
+      "barTaxPrice": 36.5,
+      "forgingAdd": 4.15,
+      "scrapPrice": 19.4,
+      "pipeTaxPrice": 42.34,
+      "density": 7.8
+    },
+    "904L": {
+      "barTaxPrice": 66.0,
+      "forgingAdd": 7.1,
+      "scrapPrice": 43.0,
+      "pipeTaxPrice": 76.56,
+      "density": 8.0
+    },
+    "254SMO": {
+      "barTaxPrice": 68.0,
+      "forgingAdd": 7.1,
+      "scrapPrice": 44.0,
+      "pipeTaxPrice": 78.88,
+      "density": 8.0
+    },
+    "N06625": {
+      "barTaxPrice": 205.0,
+      "forgingAdd": 0.5,
+      "scrapPrice": 55.0,
+      "pipeTaxPrice": 237.8,
+      "density": 8.44
+    },
+    "N10276": {
+      "barTaxPrice": 230.0,
+      "forgingAdd": 0.0,
+      "scrapPrice": 65.0,
+      "pipeTaxPrice": 266.8,
+      "density": 8.89
+    },
+    "N04400": {
+      "barTaxPrice": 166.7,
+      "forgingAdd": 0.0,
+      "scrapPrice": 48.0,
+      "pipeTaxPrice": 193.37,
+      "density": 8.8
+    },
+    "C70600": {
+      "barTaxPrice": 166.7,
+      "forgingAdd": 0.0,
+      "scrapPrice": 30.0,
+      "pipeTaxPrice": 193.37,
+      "density": 8.94
+    },
+    "TA2": {
+      "barTaxPrice": 100.0,
+      "forgingAdd": 5.0,
+      "scrapPrice": 38.8,
+      "pipeTaxPrice": 116.0,
+      "density": 4.51
+    }
+  }
+}
