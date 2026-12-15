@@ -1,0 +1,39 @@
+{
+  "skillName": "quotation-generator",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-14",
+  "license": "Proprietary - All Rights Reserved (Public for Authorized Agent Sync Only, Not Open Source)",
+  "repoOwner": "lmk2215",
+  "repoName": "quotation-generator-skill",
+  "repoUrl": "https://github.com/lmk2215/quotation-generator-skill",
+  "rawVersionUrl": "https://raw.githubusercontent.com/lmk2215/quotation-generator-skill/main/VERSION.json",
+  "apiVersionUrl": "https://api.github.com/repos/lmk2215/quotation-generator-skill/contents/VERSION.json?ref=main",
+  "zipDownloadUrl": "https://codeload.github.com/lmk2215/quotation-generator-skill/zip/refs/heads/main",
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-14",
+      "highlights": [
+        "v1.2.0 升级标准法兰价格库双通道查表与13项规格归一规则，完善分材质特材重量系数、分材质废料扣减、10档锻打+特材附加+固溶+钢锭价差、套割/9段割板/8段锻打余量、按柜阶梯交期、未满千元木箱费与按炉号理化试样费明细"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-14",
+      "highlights": [
+        "新增 dsh-quotation-generator v1.1.0 原生宿主特化插件（自包含 runtime/bin 与 .tgz 离线包），支持 quotation_create_offer 一步交付全套报价单及缺失规格话术、主备去重共享材价工具 quotation_sync_material_prices 与扫描 PDF 预览图视觉桥接"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "highlights": [
+        "首发闭源二进制发行版：内置2026全品类法兰/管件/钢管/圆棒/特材双擎协同计价核心",
+        "支持客户多格式询价资料(.xlsx/.xls/.pdf/.docx/.csv/纯文本)智能解析与分段小标题上下文继承",
+        "支持缺失数据自动逐行诊断与中英文专业询问话术生成（含常规默认壁厚预估参考价模式）",
+        "支持销售本地键值/表格导入与远端URL API双源材料价格动态更新及全表基准价实时联动",
+        "支持对外规范报价单、对内14列活公式成本测算底稿及客户原表无损回填三轨Excel输出"
+      ]
+    }
+  ]
+}
