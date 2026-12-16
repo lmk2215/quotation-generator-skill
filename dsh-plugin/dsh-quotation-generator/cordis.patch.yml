@@ -1,0 +1,7 @@
+# dsh-quotation-generator — Native Host Quotation & Material Pricing Bundle for DeepSeek Harness.
+- insert:
+    - id: quotation-generator-host
+      name: dsh-quotation-generator
+      config:
+        enableRoutingPrompt: true
+        autoCloudUpdate: true

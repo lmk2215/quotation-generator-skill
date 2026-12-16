@@ -1,0 +1,9 @@
+*.tmp
+*.old
+*.upd
+__pycache__/
+*.py[cod]
+~$*
+.env
+quote_out/
+!智能报价skills_最终分发包.zip
