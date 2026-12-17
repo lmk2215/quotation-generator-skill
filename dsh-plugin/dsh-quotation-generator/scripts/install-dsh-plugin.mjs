@@ -77,6 +77,9 @@ async function withExclusiveLock(lockFilePath, taskFn) {
       await sleep(120)
     }
   }
+  if (fd === null) {
+    throw new Error(`等待插件安装排他锁超时 (>15s): ${lockFilePath}，已拒绝无锁并发写入！`)
+  }
   try {
     return await taskFn()
   } finally {

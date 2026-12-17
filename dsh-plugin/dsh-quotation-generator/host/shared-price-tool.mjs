@@ -8,6 +8,7 @@ import {
   detectWorkspaceDir,
   invokeQgEngine,
   isRegularFile,
+  ensureQgBundleReady,
   locateQuotationEngine,
   resolveInputFilePath,
 } from './engine-bridge.mjs'
@@ -94,6 +95,16 @@ export function createSharedMaterialPriceToolDefinition(settings = {}) {
           rendered: `❌ 未找到智能报价闭源引擎 (qg_cli.exe)，无法读写共享材价库。`,
         }
       }
+      if (engine.needsRepair) {
+        const rep = await ensureQgBundleReady(engine.exePath, execCtx?.signal)
+        if (!rep.ok) {
+          return {
+            ok: false,
+            exitCode: rep.exitCode ?? 1,
+            rendered: rep.error,
+          }
+        }
+      }
 
       const workspaceDir = detectWorkspaceDir(execCtx)
       const action = String(args.action || 'status').trim().toLowerCase()
@@ -130,8 +141,8 @@ export function createSharedMaterialPriceToolDefinition(settings = {}) {
         const rUrl = typeof args.remoteUrl === 'string' ? args.remoteUrl.trim() : ''
         if (rUrl) {
           cliArgs.push('--sync-remote', rUrl)
-          if (args.persistRemoteUrl === false) cliArgs.push('--no-persist-remote-url')
-          else cliArgs.push('--persist-remote-url')
+          if (args.persistRemoteUrl === true) cliArgs.push('--persist-remote-url')
+          else cliArgs.push('--no-persist-remote-url')
         } else {
           cliArgs.push('--sync-remote')
         }
@@ -183,7 +194,9 @@ export function mountSharedMaterialPriceTool(cordisCtx, settings = {}) {
   }
 
   return () => {
-    reg.providers.delete(PLUGIN_ID)
+    if (reg.providers.get(PLUGIN_ID) === registerFn) {
+      reg.providers.delete(PLUGIN_ID)
+    }
     if (reg.ownerId === PLUGIN_ID) {
       const oldDisposer = reg.disposeTool
       reg.ownerId = null

@@ -46,12 +46,19 @@ export function locateQuotationEngine(options = {}) {
     path.resolve(PLUGIN_ROOT, '..', 'quotation-generator'),
   ].filter(Boolean)
 
+  let repairOnlyCandidate = null
   for (const baseDir of searchBases) {
     const exePath = path.join(baseDir, 'bin', EXE_FILENAME)
     const datPath = path.join(baseDir, 'bin', BUNDLE_FILENAME)
     if (isRegularFile(exePath) && isRegularFile(datPath)) {
-      return { found: true, baseDir, exePath, datPath }
+      return { found: true, needsRepair: false, baseDir, exePath, datPath }
     }
+    if (!repairOnlyCandidate && isRegularFile(exePath)) {
+      repairOnlyCandidate = { found: true, needsRepair: true, baseDir, exePath, datPath }
+    }
+  }
+  if (repairOnlyCandidate) {
+    return repairOnlyCandidate
   }
 
   return {
@@ -96,7 +103,9 @@ export function resolveInputFilePath(execCtx, rawPath) {
   const directResolved = path.isAbsolute(cleaned) ? path.normalize(cleaned) : path.resolve(workspaceDir, cleaned)
   if (isRegularFile(directResolved)) return directResolved
 
-  // Fallback: check `~/.dsh/attachments` when user drags a file into DSH chat by basename
+  // Only fallback to `~/.dsh/attachments` when user provided a bare basename (no directory separators / not absolute), preventing cross-customer attachment mix-up (RT-11)!
+  const hasExplicitDir = path.isAbsolute(cleaned) || cleaned.includes('/') || cleaned.includes('\\')
+  if (hasExplicitDir) return directResolved
   const attachDir = path.join(resolveUserHome(), '.dsh', 'attachments')
   if (isDirectory(attachDir)) {
     const baseName = path.basename(cleaned)
@@ -175,30 +184,47 @@ export function invokeQgEngine(exePath, subcommand, cliArgs = [], opts = {}) {
       return
     }
 
-    const watchdog = setTimeout(() => {
+    const killProcTree = () => {
+      try {
+        if (process.platform === 'win32' && proc?.pid) {
+          const tk = spawn('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
+          tk.unref?.()
+        }
+      } catch { /* ignore */ }
       try { proc.kill('SIGTERM') } catch { /* ignore */ }
+    }
+
+    const watchdog = setTimeout(() => {
+      killProcTree()
       finalize(124, `qg_cli ${subcommand} timed out (${maxWaitMs}ms)`)
     }, maxWaitMs)
     watchdog.unref?.()
 
     if (opts.signal) {
       if (opts.signal.aborted) {
-        try { proc.kill('SIGTERM') } catch { /* ignore */ }
+        killProcTree()
         finalize(130, 'aborted')
         return
       }
       opts.signal.addEventListener(
         'abort',
         () => {
-          try { proc.kill('SIGTERM') } catch { /* ignore */ }
+          killProcTree()
           finalize(130, 'aborted')
         },
         { once: true },
       )
     }
 
+    const MAX_STDOUT_CHARS = 32 * 1024 * 1024
+    let stdoutTruncated = false
     proc.stdout?.on('data', (chunk) => {
-      if (outBuf.length < 1_048_576) outBuf += chunk.toString('utf8')
+      if (outBuf.length < MAX_STDOUT_CHARS) {
+        outBuf += chunk.toString('utf8')
+      } else if (!stdoutTruncated) {
+        stdoutTruncated = true
+        errBuf += '\n[STDOUT_LIMIT_EXCEEDED] 输出超过 32MB 上限已被截断'
+      }
     })
     proc.stderr?.on('data', (chunk) => {
       if (errBuf.length < 262_144) errBuf += chunk.toString('utf8')
@@ -211,7 +237,38 @@ export function invokeQgEngine(exePath, subcommand, cliArgs = [], opts = {}) {
 let lastCloudCheckTs = 0
 let lastUpdateBanner = ''
 
+export async function ensureQgBundleReady(exePath, signal) {
+  const datPath = path.join(path.dirname(exePath), BUNDLE_FILENAME)
+  if (isRegularFile(datPath)) {
+    return { ok: true, repaired: false, banner: '' }
+  }
+  const res = await invokeQgEngine(exePath, 'update', ['--repair'], {
+    timeoutMs: 35_000,
+    signal,
+  })
+  const merged = `${res.stdout || ''}\n${res.stderr || ''}`.trim()
+  if (res.exitCode !== 0 || !isRegularFile(datPath)) {
+    return {
+      ok: false,
+      repaired: false,
+      exitCode: res.exitCode,
+      error: `❌ 智能报价核心数据包 (${BUNDLE_FILENAME}) 缺失且自动自愈失败 (exit=${res.exitCode}):\n${merged || '未恢复目标数据包，请检查网络或重新安装插件。'}`,
+    }
+  }
+  return { ok: true, repaired: true, banner: merged }
+}
+
 export async function checkCloudVersionThrottled(exePath, settings = {}, signal) {
+  const datPath = path.join(path.dirname(exePath), BUNDLE_FILENAME)
+  const needsRepair = !isRegularFile(datPath)
+  if (needsRepair) {
+    const rep = await ensureQgBundleReady(exePath, signal)
+    if (!rep.ok) {
+      throw new Error(rep.error)
+    }
+    lastUpdateBanner = rep.banner || '[NATIVE_REPAIRED]'
+    return lastUpdateBanner
+  }
   if (settings.autoCloudUpdate === false) return ''
   const now = Date.now()
   if (now - lastCloudCheckTs < 600_000) return lastUpdateBanner
@@ -221,6 +278,6 @@ export async function checkCloudVersionThrottled(exePath, settings = {}, signal)
     signal,
   })
   const merged = `${res.stdout || ''}\n${res.stderr || ''}`.trim()
-  lastUpdateBanner = merged.includes('[UPDATED]') ? merged : ''
+  lastUpdateBanner = (merged.includes('[UPDATED]') || merged.includes('NATIVE_REPAIRED')) ? merged : ''
   return lastUpdateBanner
 }

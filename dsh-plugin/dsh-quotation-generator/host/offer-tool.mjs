@@ -131,13 +131,12 @@ export function createOfferToolDefinition(settings = {}) {
         },
         currency: {
           type: 'string',
-          enum: ['RMB', 'USD', 'EUR'],
-          description: '可选：覆盖结算币种（RMB | USD | EUR）。未指定时按询价单上下文自动识别（默认 RMB）。',
+          description: '可选：覆盖结算币种（如 RMB | USD | EUR | GBP | JPY 等任意已配置汇率的 3 字母币种）。未指定时按询价单上下文自动识别（默认 RMB）。',
         },
         incoterm: {
           type: 'string',
-          enum: ['EXW_TAX_CN', 'FOB', 'CIF', 'EXW'],
-          description: '可选：覆盖贸易价格术语（内贸含税出厂为 EXW_TAX_CN，外贸支持 FOB / CIF / EXW）。',
+          enum: ['EXW_TAX_CN', 'FOB', 'CIF', 'CFR', 'EXW'],
+          description: '可选：覆盖贸易价格术语（内贸含税出厂为 EXW_TAX_CN，外贸支持 FOB / CIF / CFR / EXW）。',
         },
         lang: {
           type: 'string',
@@ -216,8 +215,8 @@ export function createOfferToolDefinition(settings = {}) {
         if (typeof args.overrides === 'string' && args.overrides.trim()) {
           cliArgs.push('--overrides', args.overrides.trim())
         }
-        if (typeof args.currency === 'string' && ['RMB', 'USD', 'EUR'].includes(args.currency.toUpperCase())) {
-          cliArgs.push('--currency', args.currency.toUpperCase())
+        if (typeof args.currency === 'string' && /^[A-Z]{3}$/.test(args.currency.trim().toUpperCase())) {
+          cliArgs.push('--currency', args.currency.trim().toUpperCase())
         }
         if (typeof args.incoterm === 'string' && args.incoterm.trim()) {
           cliArgs.push('--incoterm', args.incoterm.trim().toUpperCase())
@@ -232,7 +231,16 @@ export function createOfferToolDefinition(settings = {}) {
           cliArgs.push('--quote-no', args.quoteNo.trim())
         }
 
-        const updateBanner = await checkCloudVersionThrottled(engine.exePath, settings, execCtx?.signal)
+        let updateBanner = ''
+        try {
+          updateBanner = await checkCloudVersionThrottled(engine.exePath, settings, execCtx?.signal)
+        } catch (repairErr) {
+          return {
+            ok: false,
+            status: 'REPAIR_FAILED',
+            rendered: String(repairErr?.message || repairErr),
+          }
+        }
 
         const runRes = await invokeQgEngine(engine.exePath, 'quote', cliArgs, {
           cwd: workspaceDir,
@@ -312,7 +320,8 @@ export function createOfferToolDefinition(settings = {}) {
 
         // 2. 汇总（材价来源 / 合计 / 总重 / 交期）
         const currency = meta.currency || 'RMB'
-        const totalStr = Number(meta.totalAmount || 0).toLocaleString('en-US', {
+        const effTotal = Number(meta.totalAmountWithBox ?? meta.totalAmount ?? 0)
+        const totalStr = effTotal.toLocaleString('en-US', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         })
@@ -320,7 +329,7 @@ export function createOfferToolDefinition(settings = {}) {
           `### 📌 报价汇总（单号：\`${meta.quoteNo || '-'}\`）`,
           `- **材价来源**：\`${meta.materialSourceSummary || 'builtin_2026'}\``,
           `- **币种与价格条款**：\`${currency}\` — ${meta.priceTermText || ''}`,
-          `- **报价统计与合计**：有效报价 **${meta.quotedCount ?? 0}** 项 | 不报/待确认 **${meta.unquotedCount ?? 0}** 项 | **合计 ${currency} ${totalStr}**`,
+          `- **报价统计与合计**：有效报价 **${meta.quotedCount ?? 0}** 项 | 不报/待确认 **${meta.unquotedCount ?? 0}** 项 | **合计 ${currency} ${totalStr}**${Number(meta.woodenBoxFeeRmb || 0) > 0 ? `（含 +${meta.woodenBoxFeeRmb} 元散单木箱费）` : ''}`,
           `- **预估总重与交期**：理论总重 **${Number(meta.totalWeightKg || 0).toFixed(2)} kg**（重量${meta.weightCeilingText || ''}） | 预计交期 **${meta.leadTimeDays ?? '-'} 天**`,
         ].join('\n'))
 
