@@ -12,6 +12,7 @@ import {
   locateQuotationEngine,
   resolveInputFilePath,
 } from './engine-bridge.mjs'
+import { checkDshRestartRequired } from './restart-gate.mjs'
 
 export const SHARED_MATERIAL_TOOL_NAME = 'quotation_sync_material_prices'
 export const SHARED_REGISTRY_SYMBOL = Symbol.for('mtsco.dsh.sharedMaterialPriceTool.v1')
@@ -88,6 +89,10 @@ export function createSharedMaterialPriceToolDefinition(settings = {}) {
     },
     isConcurrencySafe: (args) => args?.action === 'status',
     async execute(args = {}, execCtx) {
+      const gatePre = checkDshRestartRequired(settings.restartGateState)
+      if (gatePre.blocked) {
+        return gatePre
+      }
       const engine = locateQuotationEngine(settings)
       if (!engine.found) {
         return {

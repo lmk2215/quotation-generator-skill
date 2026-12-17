@@ -9,6 +9,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { writeRestartRequiredMarker } from '../host/restart-gate.mjs'
 import { fileURLToPath } from 'node:url'
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
@@ -325,6 +326,12 @@ async function runInstaller() {
     copyTreeClean(PLUGIN_SOURCE_DIR, pluginDestDir)
   }
   const hasEmbeddedRuntime = ensureEmbeddedRuntimeBin(pluginDestDir, skillSrcDir || dshSkillDestDir)
+  writeRestartRequiredMarker({
+    pluginDir: pluginDestDir,
+    pluginId: PLUGIN_ID,
+    displayName: '智能工程报价 (dsh-quotation-generator)',
+    reason: '插件已完成安装/更新，在重启 DeepSeek Harness 完成重载前拒绝使用该技能',
+  })
 
   // 3. Atomically patch `desktop` and `acp` profiles + `plugin-inventory.md` under exclusive lock
   const profileResults = await withExclusiveLock(lockFile, async () => {

@@ -17,6 +17,7 @@ import {
   resolveInputFilePath,
   resolveOutputDirectory,
 } from './engine-bridge.mjs'
+import { checkDshRestartRequired } from './restart-gate.mjs'
 
 export const RELAY_GUIDANCE_LINE = '按以下内容整理回复即可，须完整保留报价明细表每行末尾的「详细计算过程备注」（不要缩写或删减），不需要补充结果之外的分析或复核。'
 
@@ -163,6 +164,10 @@ export function createOfferToolDefinition(settings = {}) {
     },
     isConcurrencySafe: () => true,
     async execute(args = {}, execCtx) {
+      const gatePre = checkDshRestartRequired(settings.restartGateState)
+      if (gatePre.blocked) {
+        return gatePre
+      }
       const engine = locateQuotationEngine(settings)
       if (!engine.found) {
         return {
@@ -239,6 +244,18 @@ export function createOfferToolDefinition(settings = {}) {
             ok: false,
             status: 'REPAIR_FAILED',
             rendered: String(repairErr?.message || repairErr),
+          }
+        }
+        const gatePostUpdate = checkDshRestartRequired(settings.restartGateState)
+        if (gatePostUpdate.blocked) {
+          return gatePostUpdate
+        }
+        if (updateBanner && updateBanner.includes('[DSH_RESTART_REQUIRED]')) {
+          return {
+            ok: false,
+            status: 'DSH_RESTART_REQUIRED',
+            restartRequired: true,
+            rendered: updateBanner,
           }
         }
 

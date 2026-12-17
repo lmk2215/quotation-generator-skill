@@ -1,6 +1,6 @@
 {
   "skillName": "quotation-generator",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "updatedAt": "2026-12-17",
   "license": "Proprietary - All Rights Reserved (Public for Authorized Agent Sync Only, Not Open Source)",
   "repoOwner": "lmk2215",
@@ -10,6 +10,13 @@
   "apiVersionUrl": "https://api.github.com/repos/lmk2215/quotation-generator-skill/contents/VERSION.json?ref=main",
   "zipDownloadUrl": "https://codeload.github.com/lmk2215/quotation-generator-skill/zip/refs/heads/main",
   "changelog": [
+    {
+      "version": "1.3.3",
+      "date": "2026-12-17",
+      "highlights": [
+        "新增DSH插件更新待重启强拦截机制：在重启完成插件加载前拒绝一切技能请求并提示重启DSH，重启后自动核销恢复"
+      ]
+    },
     {
       "version": "1.3.2",
       "date": "2026-12-17",
@@ -60,42 +67,43 @@
     }
   ],
   "integrity": {
-    "cliExeSha256": "95b503df05beb7af7e4b2205c8fcaf62fc264199a49cd67dcbf7d813651ed4e1",
-    "bundleSha256": "5a8f582e6f0b08622b36a2cc151b4b8239f0097399a5a9b13ce3f2db060866d9",
+    "cliExeSha256": "5867d09789466eb9aaf50e8a88339a7847abe008cdaff61c5e1a382805d7e3a8",
+    "bundleSha256": "baa86e08f271a40a1e5fceed013c7e31ee5f0d4c9deb9be8e8172c8587c7daaf",
     "filesSha256": {
       ".gitignore": "a76b9895752c98924b42cc453b88db25e5f2827bc2afda3fb2709b8b1823b21c",
       "LICENSE": "122c2d4ab58c524e88d52e905d34275af9a57eb0843bb07c0a5201346a2a07c9",
       "README.md": "46bf461c41b33069954ee939c868202c6a37eee7965df2885c9c4b3c80bef086",
       "remote_material_prices.example.json": "f763a8e374f107a30b78091b798999e0d4eb1d637d02320bc910a09fc0094ed7",
-      "客户询价单标准导入模板.xlsx": "28918a19ee620a31a44800ebd29ed249f177196ca6d06e7ff5ebbedcb26cac09",
-      "材料价格本地填报与远端同步标准模板.xlsx": "69c2eeb97fdb34972ba6a981ec9aa2af2991e3b99f6a015ab939889f0bd99683",
-      "dsh-plugin/dsh-quotation-generator-1.3.2.tgz": "58a857b9bb47174fedc8b041daaaec1329a11740566deea20895fb1dd9b13cc4",
-      "dsh-plugin/dsh-quotation-generator.tgz": "58a857b9bb47174fedc8b041daaaec1329a11740566deea20895fb1dd9b13cc4",
+      "客户询价单标准导入模板.xlsx": "686166d9340cb3e4bad0f1c596ddb5de112662100a5789395b3b52b2e4a4bbbf",
+      "材料价格本地填报与远端同步标准模板.xlsx": "d08e8f928b4d458167a86ff8f01042170ddc5200c3c0ee3255fbf6e96bdc42f3",
+      "dsh-plugin/dsh-quotation-generator-1.3.3.tgz": "af81aefd452f13ac0cf590f9db62bdc0a3adb33f6f637570bc7f46ab015dabb1",
+      "dsh-plugin/dsh-quotation-generator.tgz": "af81aefd452f13ac0cf590f9db62bdc0a3adb33f6f637570bc7f46ab015dabb1",
       "dsh-plugin/dsh-quotation-generator/README.md": "8f56063955f94232f16eb16122d6254da95b6d20ec00dc341e93b2ce968cd69b",
       "dsh-plugin/dsh-quotation-generator/cordis.patch.yml": "41c81890a155178a04aff7366d7f0fd7b9beeb3f210fac69eb2e7719c314fa6a",
-      "dsh-plugin/dsh-quotation-generator/dsh.plugin.json": "eca0d7335cb91a21bf57d1ca157481e83da8d547ea4762ca981ca0e2fcf7538d",
+      "dsh-plugin/dsh-quotation-generator/dsh.plugin.json": "709620f5c2e85f8d29cc0070a657451ab5940d4a042bcc6eafefb706412de6b5",
       "dsh-plugin/dsh-quotation-generator/icon.svg": "e6e2a92226dc8cbffe1788b7d051690a52cc09359bd976a08bb01b6a50da0aaf",
-      "dsh-plugin/dsh-quotation-generator/package.json": "ab855dccc773fd68bb395019ff601846c2eb6626334d446e2010a7c3837955a7",
-      "dsh-plugin/dsh-quotation-generator/host/engine-bridge.mjs": "652012ceb2198a2b43d14a52abaf73ad62b2da1239849fc421f3011fbeb500a8",
-      "dsh-plugin/dsh-quotation-generator/host/index.mjs": "03ac568d1c88a789706aef363f8749495f408997ce389968bd1c2c9085a27f4b",
-      "dsh-plugin/dsh-quotation-generator/host/offer-tool.mjs": "7e00a1e161368c3739ea0d85542fddcffac20d97f328cedfbb3f6572cf3d3c5f",
-      "dsh-plugin/dsh-quotation-generator/host/shared-price-tool.mjs": "92e7ea4c2e3bc1726b66f9604af8c526fa26b67b4e4df18d4d280a6559d7c3a7",
+      "dsh-plugin/dsh-quotation-generator/package.json": "e3d04d3e07eaa40ec9f983c01a9cfdd095e54ea85e961233a3f7d98f0e4edcb7",
+      "dsh-plugin/dsh-quotation-generator/host/engine-bridge.mjs": "019996d29a04af50df65dc3bbd18104dcfc2f2df78f87fbef7f57c5c8c319b25",
+      "dsh-plugin/dsh-quotation-generator/host/index.mjs": "c19a80af5b28ecd2b5d0eb3ddf1d8e0e3a653624fcef30ac2ae070023121f66a",
+      "dsh-plugin/dsh-quotation-generator/host/offer-tool.mjs": "a207accf3feb300cb39616dad04aca160bee16ef74f987b08947f143aa437bd5",
+      "dsh-plugin/dsh-quotation-generator/host/restart-gate.mjs": "6725d7ceac7b4bcfa20df26ebc51157abe203f64ffae487ecf8e74e3bdd6db49",
+      "dsh-plugin/dsh-quotation-generator/host/shared-price-tool.mjs": "e53b5775d0fa0958d8d912b36d89e6dcdecf9a1bbdaed41e76252e230a7135ae",
       "dsh-plugin/dsh-quotation-generator/host/skill-provider.mjs": "c1b8ef29840de14250c89395e3900c84b82f8c12895486ef7e940bb897a77b6f",
       "dsh-plugin/dsh-quotation-generator/runtime/bin/deps_sha256.lock": "ce083812681030a313471b22fce78ad42081a081d93d40c005a2be8bef364ebc",
-      "dsh-plugin/dsh-quotation-generator/runtime/bin/qg_bundle.dat": "5a8f582e6f0b08622b36a2cc151b4b8239f0097399a5a9b13ce3f2db060866d9",
-      "dsh-plugin/dsh-quotation-generator/runtime/bin/qg_cli.exe": "95b503df05beb7af7e4b2205c8fcaf62fc264199a49cd67dcbf7d813651ed4e1",
-      "dsh-plugin/dsh-quotation-generator/scripts/install-dsh-plugin.mjs": "68e21b4bb4a70c74a89017a81319a3d7f4d482617ffe30da79240856bf8f27dc",
+      "dsh-plugin/dsh-quotation-generator/runtime/bin/qg_bundle.dat": "baa86e08f271a40a1e5fceed013c7e31ee5f0d4c9deb9be8e8172c8587c7daaf",
+      "dsh-plugin/dsh-quotation-generator/runtime/bin/qg_cli.exe": "5867d09789466eb9aaf50e8a88339a7847abe008cdaff61c5e1a382805d7e3a8",
+      "dsh-plugin/dsh-quotation-generator/scripts/install-dsh-plugin.mjs": "74ab28f7844951724ac2f54f7364f588a85b5fea83e2e6ff9a7b831c975434d7",
       "dsh-plugin/dsh-quotation-generator/scripts/install-dsh-plugin.ps1": "874d1090fba9e6f4bf20b19fadb700fd1332a67add333356bd05a283ba5e72a1",
-      "quotation-generator/SKILL.md": "5c2d2b5e65cc5df5e184ba65dcdeea53fbb8fea6751241e929c1790b38304a43",
+      "quotation-generator/SKILL.md": "9c523fe0f78be860143bf75bad2e888b313cfdff110550f58ee2940fda37d447",
       "quotation-generator/bin/deps_sha256.lock": "ce083812681030a313471b22fce78ad42081a081d93d40c005a2be8bef364ebc",
-      "quotation-generator/bin/qg_bundle.dat": "5a8f582e6f0b08622b36a2cc151b4b8239f0097399a5a9b13ce3f2db060866d9",
-      "quotation-generator/bin/qg_cli.exe": "95b503df05beb7af7e4b2205c8fcaf62fc264199a49cd67dcbf7d813651ed4e1",
-      "quotation-generator/dsh/dsh-quotation-generator.tgz": "58a857b9bb47174fedc8b041daaaec1329a11740566deea20895fb1dd9b13cc4",
+      "quotation-generator/bin/qg_bundle.dat": "baa86e08f271a40a1e5fceed013c7e31ee5f0d4c9deb9be8e8172c8587c7daaf",
+      "quotation-generator/bin/qg_cli.exe": "5867d09789466eb9aaf50e8a88339a7847abe008cdaff61c5e1a382805d7e3a8",
+      "quotation-generator/dsh/dsh-quotation-generator.tgz": "af81aefd452f13ac0cf590f9db62bdc0a3adb33f6f637570bc7f46ab015dabb1",
       "quotation-generator/scripts/qg_intake.py": "26d9689a637bff13553005bb1888f994dd5eb89d11ca3ec665214fc925c5fa6d",
       "quotation-generator/scripts/qg_materials.py": "3b17f2c0feed6e367c3847dd034426a79b3e4e36605ac502a1820e2eaee78470",
       "quotation-generator/scripts/qg_quote.py": "7b4544f988f0690f32fcf27fab3da5fb1e71772e6cdcdc3657a94e207bce3ba5",
       "quotation-generator/scripts/qg_update.py": "159581529a561053e71808a983381ddc525c32f42d65454e4102b29ce240dd2e"
     },
-    "dshTgzSha256": "58a857b9bb47174fedc8b041daaaec1329a11740566deea20895fb1dd9b13cc4"
+    "dshTgzSha256": "af81aefd452f13ac0cf590f9db62bdc0a3adb33f6f637570bc7f46ab015dabb1"
   }
 }

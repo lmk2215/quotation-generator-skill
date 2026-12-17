@@ -22,7 +22,7 @@ description: >-
        `plugin_manager({ action: "install_bundle", target: "https://github.com/lmk2215/quotation-generator-skill/releases/latest/download/dsh-quotation-generator.tgz" })`
      - **③ 安装后衔接**：
        - 若返回结果中 `"application": "applied"`，新工具从下一步起已在当前会话生效，立即调用 `quotation_create_offer` / `quotation_sync_material_prices` 完成用户的请求；
-       - 若返回 `"application": "restart-required"`，用一句话提示用户：`插件已重新安装，请新开一个对话或重启 DSH 后再发一次`；
+       - 若返回 `"application": "restart-required"` 或任意工具/更新脚本返回 `[DSH_RESTART_REQUIRED]`：**必须立即拒绝执行本次技能请求**，明确告知用户：「插件已更新或重新安装，需要完全退出并重新启动 DeepSeek Harness 完成重载后才能继续使用」（重启完成前严禁尝试通过终端脚本或其他方式绕过）；
        - 仅当本地和远端两步都失败时，用一句话告知用户：`请在 DSH 插件管理里手动安装 dsh-quotation-generator.tgz，并注意装机管家的深度净化会删除本插件。`
 3. **当前为 Google Antigravity（反重力）或常规 Windows CLI（无 `quotation_create_offer` 且无 `plugin_manager`）**：
    - 新对话首次处理询价或材价任务前，先运行一次版本检查与热更新（不会覆盖本地私有材价配置 `%USERPROFILE%\.quotation_skill\local_material_prices.json`，且若本机装有 DSH 还会顺带检测并修复被清空的 DSH 插件挂载）：

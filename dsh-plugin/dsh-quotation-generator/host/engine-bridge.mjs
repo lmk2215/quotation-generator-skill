@@ -176,6 +176,8 @@ export function invokeQgEngine(exePath, subcommand, cliArgs = [], opts = {}) {
           PYTHONDONTWRITEBYTECODE: '1',
           PYTHONIOENCODING: 'utf-8',
           PYTHONUTF8: '1',
+          DSH_PLUGIN_HOST_ACTIVE: '1',
+          DSH_PLUGIN_ID: 'dsh-quotation-generator',
           ...envPatch,
         },
       })
@@ -278,6 +280,6 @@ export async function checkCloudVersionThrottled(exePath, settings = {}, signal)
     signal,
   })
   const merged = `${res.stdout || ''}\n${res.stderr || ''}`.trim()
-  lastUpdateBanner = (merged.includes('[UPDATED]') || merged.includes('NATIVE_REPAIRED')) ? merged : ''
+  lastUpdateBanner = (merged.includes('[DSH_RESTART_REQUIRED]') || merged.includes('[UPDATED]') || merged.includes('NATIVE_REPAIRED')) ? merged : ''
   return lastUpdateBanner
 }
