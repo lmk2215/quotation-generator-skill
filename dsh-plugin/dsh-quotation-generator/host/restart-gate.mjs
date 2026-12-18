@@ -1,4 +1,4 @@
-// DSH Plugin Restart Gate for `dsh-quotation-generator`
+// DSH Plugin Restart Gate for `dsh-blacklake-sales`
 // Enforces hard refusal of all skill tool requests after plugin update/install until DeepSeek Harness restarts
 // and loads the updated plugin bundle (auto-clears `.restart-required.json` upon clean restart).
 
@@ -14,6 +14,7 @@ export const FINGERPRINT_REL_FILES = [
   'cordis.patch.yml',
   'dsh.plugin.json',
   'host/audit-tools.js',
+  'host/browser-options.js',
   'host/bundled-skill-provider.js',
   'host/engine-bridge.mjs',
   'host/index.js',
@@ -210,7 +211,6 @@ export function checkDshRestartRequired(gateState) {
   if (!gateState) return { blocked: false }
   const { pluginId, pluginDir, installedDir, dshHome, isUnderDshPlugins, bootFingerprint, bootVersion } = gateState
 
-  // 1. Check explicit `.restart-required.json` marker in active plugin dir & installed DSH plugins dir
   const checkDirs = [pluginDir]
   if (installedDir && path.resolve(installedDir) !== path.resolve(pluginDir)) {
     checkDirs.push(installedDir)
@@ -226,7 +226,6 @@ export function checkDshRestartRequired(gateState) {
     }
   }
 
-  // 2. Check live disk fingerprint drift (catches in-place plugin updates even without explicit marker)
   if (bootFingerprint && isDirOrLinkSync(pluginDir)) {
     const liveFp = computePluginDiskFingerprint(pluginDir)
     if (liveFp && liveFp !== bootFingerprint) {
@@ -240,7 +239,6 @@ export function checkDshRestartRequired(gateState) {
     }
   }
 
-  // 3. When running from real `~/.dsh/plugins/<pluginId>`, verify desktop profile mount is intact
   if (isUnderDshPlugins && dshHome) {
     const deskPkgPath = path.join(dshHome, 'profiles', 'desktop', 'package.json')
     if (isFileSync(deskPkgPath)) {
