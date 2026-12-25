@@ -333,6 +333,9 @@ export function createOfferToolDefinition(settings = {}) {
           fileLines.push(`3. 客户《原表无损回填报价单》：\`${outputs.originalBackfillExcel}\``)
         }
         fileLines.push(`${outputs.originalBackfillExcel ? '4' : '3'}. 《缺失数据与待确认事项索要清单》：\`${outputs.missingDataInquiryMarkdown || ''}\``)
+        if (outputs.reviewCockpitHtml) {
+          fileLines.push(`${outputs.originalBackfillExcel ? '5' : '4'}. 《10秒可视化报价驾驶舱(离线HTML)》：\`${outputs.reviewCockpitHtml}\``)
+        }
         sections.push(fileLines.join('\n'))
 
         // 2. 汇总 + 人工 10 秒报价核对驾驶舱（材价来源 / 合计 / 总重 / 毛利区间 / 非标特材警示 / 交期）
