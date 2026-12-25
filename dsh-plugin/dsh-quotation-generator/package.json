@@ -1,6 +1,6 @@
 {
   "name": "dsh-quotation-generator",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "type": "module",
   "description": "工业法兰、管件、钢管与非标特材锻件智能工程报价生成 DSH 原生宿主插件：内置 26,069 条基准库闭源引擎，提供多格式询价一步算价出表、缺失数据中英文索要清单及本地/远端双源材料价格联动工具。",
   "license": "SEE LICENSE IN LICENSE",
