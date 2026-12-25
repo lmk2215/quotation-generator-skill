@@ -23,7 +23,7 @@ export const ROUTING_CONTRACT_TEXT = `## 智能工程报价与材料价格工具
 - 查看、口头调价、导入价格表或从远端 URL 同步原材料价格与汇率：调用 \`quotation_sync_material_prices\`。
 - 工具输出的单价、权重、每行详细计算过程备注与 Excel 公式均已由内置引擎验算完毕，回复时直接按 \`rendered\` 完整保留每行计算过程备注（不要缩写或删减），不需要再用终端命令或读文件工具二次复核。
 - 已填价报价表的查错核对交由报价审核工具处理；已签章成交合同建码录单交由 \`blacklake_*\` 工具处理。
-- 若任意工具返回 \`[DSH_RESTART_REQUIRED]\`，说明插件刚完成更新尚未重启生效：必须立即中止并直接告知用户完全关闭并重新启动 DeepSeek Harness，严禁尝试通过终端命令或其他工具绕过。`
+- 若任意工具返回 \`[DSH_RESTART_REQUIRED]\`，说明插件刚完成更新尚未重启生效：请立即中止并直接告知用户完全关闭并重新启动 DeepSeek Harness，请勿尝试通过终端命令或其他工具绕过。`
 
 export function apply(ctx, rawConfig = {}) {
   const restartGateState = bootstrapRestartGateOnPluginLoad({

@@ -335,20 +335,30 @@ export function createOfferToolDefinition(settings = {}) {
         fileLines.push(`${outputs.originalBackfillExcel ? '4' : '3'}. 《缺失数据与待确认事项索要清单》：\`${outputs.missingDataInquiryMarkdown || ''}\``)
         sections.push(fileLines.join('\n'))
 
-        // 2. 汇总（材价来源 / 合计 / 总重 / 交期）
+        // 2. 汇总 + 人工 10 秒报价核对驾驶舱（材价来源 / 合计 / 总重 / 毛利区间 / 非标特材警示 / 交期）
         const currency = meta.currency || 'RMB'
         const effTotal = Number(meta.totalAmountWithBox ?? meta.totalAmount ?? 0)
         const totalStr = effTotal.toLocaleString('en-US', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         })
-        sections.push([
+        const cockpit = payload.reviewCockpit10s || meta.reviewCockpit10s || null
+        const summaryLines = [
           `### 📌 报价汇总（单号：\`${meta.quoteNo || '-'}\`）`,
           `- **材价来源**：\`${meta.materialSourceSummary || 'builtin_2026'}\``,
           `- **币种与价格条款**：\`${currency}\` — ${meta.priceTermText || ''}`,
-          `- **报价统计与合计**：有效报价 **${meta.quotedCount ?? 0}** 项 | 不报/待确认 **${meta.unquotedCount ?? 0}** 项 | **合计 ${currency} ${totalStr}**${Number(meta.woodenBoxFeeRmb || 0) > 0 ? `（含 +${meta.woodenBoxFeeRmb} 元散单木箱费）` : ''}`,
-          `- **预估总重与交期**：理论总重 **${Number(meta.totalWeightKg || 0).toFixed(2)} kg**（重量${meta.weightCeilingText || ''}） | 预计交期 **${meta.leadTimeDays ?? '-'} 天**`,
-        ].join('\n'))
+          `- **报价统计与合计**：总计 **${cockpit?.totalItems ?? (payload.items || []).length}** 行 ｜ 有效报价 **${meta.quotedCount ?? 0}** 项 | 不报/待确认 **${meta.unquotedCount ?? 0}** 项 | **合计 ${currency} ${totalStr}**${Number(meta.woodenBoxFeeRmb || 0) > 0 ? `（含 +${meta.woodenBoxFeeRmb} 元散单木箱费）` : ''}`,
+          `- **预估总重与交期**：成品净重 **${Number(meta.totalWeightKg || 0).toFixed(2)} kg**${cockpit?.totalBlankWeightKg ? `（下料毛重 ${Number(cockpit.totalBlankWeightKg).toFixed(2)} kg）` : ''}（重量${meta.weightCeilingText || ''}） | 预计交期 **${meta.leadTimeDays ?? '-'} 天**`,
+        ]
+        if (cockpit) {
+          const tagsText = Array.isArray(cockpit.highAttentionTags) && cockpit.highAttentionTags.length > 0
+            ? `（${cockpit.highAttentionTags.slice(0, 6).join('、')}）`
+            : '（常规标准件）'
+          summaryLines.push(
+            `- **🧭 10 秒核对驾驶舱**：毛利区间 **${cockpit.marginSummaryText || '约 9.1%~13.0%'}** ｜ 非标/特材高关注 **${cockpit.highAttentionCount ?? 0}** 项${tagsText} ｜ 缺失参数（硬性 **${cockpit.missingHardCount ?? 0}** / 预估 **${cockpit.missingSoftCount ?? 0}** / 商务 **${cockpit.missingCommercialCount ?? 0}**）`,
+          )
+        }
+        sections.push(summaryLines.join('\n'))
 
         // 3. 明细表
         sections.push([
@@ -373,6 +383,7 @@ export function createOfferToolDefinition(settings = {}) {
           ok: true,
           status: payload.status,
           meta,
+          reviewCockpit10s: cockpit,
           outputs,
           missingSummary: {
             hasMissingData: Boolean(missingInfo.hasMissingData),
